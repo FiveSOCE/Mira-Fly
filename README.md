@@ -1,17 +1,15 @@
 # MiraFly
 
-## Downloads by server version
+## Downloads and compatibility
 
-| Paper server | Java | JAR filename | Download |
+| Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **1.18.2** | 17 | `MiraFly_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Fly/releases/download/dev-1.18.2/MiraFly_1.18.2.jar) |
-| **1.21.11–26.2** | Java 21 baseline, 26.2 may require Java 25 | `MiraFly_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Fly/releases/download/compat-modern-1.21.11-26.2/MiraFly_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraFly_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Fly/releases/download/dev-1.18.2/MiraFly_1.18.2.jar) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraFly_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Fly/releases/download/compat-modern-1.21.11-26.2/MiraFly_1.21.11-26.2.jar) |
 
-Both named JARs have been published following successful GitHub Actions builds. Compilation checks do not replace live testing, and **1.19–1.21.10 are not certified**. Install only the JAR matching your server.
+Install only one versioned JAR. Release assets are published; complete in-game compatibility is not implied by compilation.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Fly/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Fly/tree/main) · [All releases](https://github.com/FiveSOCE/Mira-Fly/releases)
-
-MiraFly is the timed, permanent and faction-aware flight controller. It manages flight permission, countdowns, protected fly vouchers, persisted fly balance and faction entitlement, while delegating visual flight cosmetics where available.
+[Legacy source](https://github.com/FiveSOCE/Mira-Fly/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Fly) · [All releases](https://github.com/FiveSOCE/Mira-Fly/releases)
 
 ## Dependencies and integration
 
@@ -83,10 +81,3 @@ MiraFly registers module health in MiraCore and audits personal/faction toggle s
 
 `config.yml` retains voucher, signing, region and message controls and adds `cosmetics.flight-effect-interval-ticks`.
 
-## Building
-
-```bash
-gradle clean build
-```
-
-The output JAR is created in `build/libs/`.
