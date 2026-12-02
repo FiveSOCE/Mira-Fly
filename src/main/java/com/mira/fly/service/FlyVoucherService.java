@@ -30,8 +30,8 @@ public final class FlyVoucherService {
 
     public FlyVoucherService(MiraFlyPlugin plugin) {
         this.plugin = plugin;
-        this.idKey = new NamespacedKey(plugin, "voucher_id");
-        this.signatureKey = new NamespacedKey(plugin, "signature");
+        this.idKey = new NamespacedKey("mirafly", "voucher_id");
+        this.signatureKey = new NamespacedKey("mirafly", "signature");
         ensureSigningSecret();
     }
 
@@ -77,7 +77,7 @@ public final class FlyVoucherService {
             configured = Base64.getEncoder().encodeToString(generated);
             plugin.getConfig().set("security.signing-secret", configured);
             plugin.saveConfig();
-            plugin.getLogger().info("Generated MiraFly voucher signing secret.");
+            plugin.getLogger().info("Generated ValkyriaFly voucher signing secret.");
         }
         signingSecret = Base64.getDecoder().decode(configured);
     }
@@ -88,7 +88,7 @@ public final class FlyVoucherService {
             mac.init(new SecretKeySpec(signingSecret, "HmacSHA256"));
             return Base64.getEncoder().encodeToString(mac.doFinal(id.getBytes(StandardCharsets.UTF_8)));
         } catch (Exception ex) {
-            throw new IllegalStateException("Unable to sign MiraFly voucher", ex);
+            throw new IllegalStateException("Unable to sign ValkyriaFly voucher", ex);
         }
     }
 
