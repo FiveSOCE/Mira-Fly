@@ -29,3 +29,18 @@ permissions:
   mirafly.admin:
     description: Allows giving MiraFly vouchers.
     default: op
+  valkyriafly.use:
+    description: Project Valkyria permission compatibility alias.
+    default: true
+    children:
+      mirafly.use: true
+  valkyriafly.permanent:
+    description: Project Valkyria permission compatibility alias.
+    default: op
+    children:
+      mirafly.permanent: true
+  valkyriafly.admin:
+    description: Project Valkyria permission compatibility alias.
+    default: op
+    children:
+      mirafly.admin: true
