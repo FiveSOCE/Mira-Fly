@@ -29,7 +29,7 @@ regions:
 
 messages:
   no-access: "&cYou need fly time to use /fly."
-  no-permission: "&cYou do not have permission to use MiraFly."
+  no-permission: "&cYou do not have permission to use ValkyriaFly."
   enabled: "&aFlight enabled. &7Remaining: &f%time%"
   disabled: "&eFlight disabled. &7Remaining: &f%time%"
   permanent-enabled: "&aFlight enabled. &7You have permanent flight access."
