@@ -1,9 +1,10 @@
-name: MiraFly
+name: ValkyriaFly
+provides: [MiraFly]
 version: 0.1.3
-main: com.mira.fly.MiraFlyPlugin
+main: com.valkyria.fly.ValkyriaFlyPlugin
 api-version: '1.21'
 authors: [FiveS]
-description: Timed, permanent and faction-aware flight access for the Mira plugin ecosystem.
+description: Timed, permanent and faction-aware flight access for Project Valkyria.
 depend: [MiraCore]
 softdepend: [MiraFactions, MiraCosmetics]
 
