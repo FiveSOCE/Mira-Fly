@@ -27,7 +27,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.Map;
 import java.util.UUID;
 
-public final class MiraFlyPlugin extends JavaPlugin implements Listener {
+public class MiraFlyPlugin extends JavaPlugin implements Listener {
     private MiraCore core;
     private FlyTimeService time;
     private FlyVoucherService vouchers;
@@ -38,6 +38,7 @@ public final class MiraFlyPlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
+        ValkyriaDataMigration.migrate(this, "MiraFly");
         saveDefaultConfig();
         core = MiraCoreProvider.require();
 
@@ -64,7 +65,7 @@ public final class MiraFlyPlugin extends JavaPlugin implements Listener {
         api = new MiraFlyApiImpl();
         getServer().getServicesManager().register(MiraFlyApi.class, api, this, ServicePriority.Normal);
         core.services().register(MiraFlyApi.class, api);
-        core.modules().register(this, "MiraFly");
+        core.modules().register(this, "ValkyriaFly");
         core.modules().setHealth(this, ModuleHealth.HEALTHY,
                 cosmeticsBridge.available()
                         ? "Timed/permanent/faction flight with MiraCosmetics flight rendering ready"
@@ -82,7 +83,7 @@ public final class MiraFlyPlugin extends JavaPlugin implements Listener {
 
         manager.start();
         getServer().getOnlinePlayers().forEach(manager::refresh);
-        getLogger().info("MiraFly v" + getPluginMeta().getVersion() + " enabled.");
+        getLogger().info("ValkyriaFly v" + getPluginMeta().getVersion() + " enabled.");
     }
 
     @Override
